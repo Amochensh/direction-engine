@@ -1,0 +1,39 @@
+{
+  "name": "weak-signal-case",
+  "taskInput": {
+    "theme": "AI short drama",
+    "goal": "Find whether this is worth prioritizing next",
+    "constraints": {
+      "teamSize": "2-5人",
+      "decisionWindow": "1个月内",
+      "runwayPressure": "高",
+      "preferredDomains": "consumer content",
+      "avoidDomains": "",
+      "teamStrengths": "content, automation"
+    }
+  },
+  "sourceSignals": {
+    "normalizedSignals": [
+      {
+        "id": "norm_weak_1",
+        "rawSignalId": "raw_fixture_weak_1",
+        "taskId": "fixture_weak-signal-case",
+        "source": "x",
+        "sourceUrl": "https://x.example/weak-post-1",
+        "narrativeText": "Maybe AI short drama could be interesting.",
+        "painPoint": "Not sure if there is real demand yet.",
+        "engagementScore": 8,
+        "collectedAt": "2026-03-26T12:00:00.000Z"
+      }
+    ]
+  },
+  "expected": {
+    "rankingStatus": "not_rankable",
+    "top3CountMax": 0,
+    "mustIncludeSections": [
+      "executive_summary",
+      "open_risks",
+      "next_actions"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model ResearchTask {
+  id                    String   @id
+  userId                String?
+  theme                 String
+  goal                  String
+  constraintsJson       String
+  status                String
+  currentStepLabel      String
+  failureReason         String?
+  retryCount            Int      @default(0)
+  createdAt             DateTime
+  updatedAt             DateTime
+  startedAt             DateTime?
+  completedAt           DateTime?
+  sourceProvider        String?
+  sourceNamesJson       String   @default("[]")
+  sourceNotesJson       String   @default("[]")
+  rawSignalCount        Int      @default(0)
+  normalizedSignalCount Int      @default(0)
+  opportunityCount      Int      @default(0)
+  topDirectionName      String?
+  rankingStatus         String   @default("pending")
+  reportId              String?
+  recommendedDirection  String?
+
+  rawSignals      RawSignal[]
+  opportunities   Opportunity[]
+  rankingScores   RankingScore[]
+  evidenceSnaps   EvidenceSnapshot[]
+  decisionReports DecisionReport[]
+}
+
+model RawSignal {
+  id                        String   @id
+  researchTaskId            String
+  source                    String
+  sourceItemId              String
+  sourceUrl                 String
+  authorHandle              String
+  titleOrHeadline           String
+  bodyText                  String
+  commentExcerpt            String
+  engagementLikes           Int
+  engagementComments        Int
+  engagementReposts         Int?
+  collectedAt               DateTime
+  normalizedNarrativeText   String?
+  normalizedPainPoint       String?
+  normalizedEngagementScore Int?
+  normalizedAt              DateTime?
+  createdAt                 DateTime @default(now())
+
+  researchTask ResearchTask @relation(fields: [researchTaskId], references: [id], onDelete: Cascade)
+
+  @@index([researchTaskId])
+  @@index([source])
+  @@index([sourceItemId])
+}
+
+model Opportunity {
+  id              String   @id
+  researchTaskId  String
+  name            String
+  summary         String
+  clusterKey      String
+  sourceSignalIds String   @default("[]")
+  status          String   @default("active")
+  createdAt       DateTime @default(now())
+
+  researchTask  ResearchTask   @relation(fields: [researchTaskId], references: [id], onDelete: Cascade)
+  rankingScores RankingScore[]
+  evidenceSnaps EvidenceSnapshot[]
+
+  @@index([researchTaskId])
+  @@index([clusterKey])
+}
+
+model RankingScore {
+  id              String   @id
+  researchTaskId  String
+  opportunityId   String
+  dimension       String
+  scoreBand       String
+  scoreValue      Float
+  reasonText      String
+  evidenceIdsJson String   @default("[]")
+  createdAt       DateTime @default(now())
+
+  researchTask ResearchTask @relation(fields: [researchTaskId], references: [id], onDelete: Cascade)
+  opportunity  Opportunity  @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  evidenceSnaps EvidenceSnapshot[]
+
+  @@index([researchTaskId])
+  @@index([opportunityId])
+  @@index([opportunityId, dimension])
+}
+
+model EvidenceSnapshot {
+  id             String   @id
+  researchTaskId String
+  opportunityId  String
+  rankingScoreId String
+  source         String
+  sourceUrl      String
+  excerptText    String
+  whyItMatters   String
+  createdAt      DateTime @default(now())
+
+  researchTask ResearchTask @relation(fields: [researchTaskId], references: [id], onDelete: Cascade)
+  opportunity  Opportunity  @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  rankingScore RankingScore @relation(fields: [rankingScoreId], references: [id], onDelete: Cascade)
+
+  @@index([researchTaskId])
+  @@index([opportunityId])
+  @@index([rankingScoreId])
+}
+
+model DecisionReport {
+  id                          String   @id
+  researchTaskId              String
+  recommendedOpportunityId    String?
+  recommendedDirectionSummary String?
+  executiveSummaryJson        String
+  top3Json                    String
+  comparisonSummaryJson       String   @default("[]")
+  representativeEvidenceJson  String   @default("[]")
+  openRisksJson               String   @default("[]")
+  nextActionsJson             String   @default("[]")
+  fullReportMarkdown          String
+  createdAt                   DateTime @default(now())
+
+  researchTask ResearchTask @relation(fields: [researchTaskId], references: [id], onDelete: Cascade)
+
+  @@index([researchTaskId])
+}
+

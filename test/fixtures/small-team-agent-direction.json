@@ -1,0 +1,63 @@
+{
+  "name": "small-team-agent-direction",
+  "taskInput": {
+    "theme": "AI agent collaboration",
+    "goal": "Find the next direction for a small AI team",
+    "constraints": {
+      "teamSize": "2-5人",
+      "decisionWindow": "1个月内",
+      "runwayPressure": "高",
+      "preferredDomains": "B2B, AI tooling",
+      "avoidDomains": "consumer social",
+      "teamStrengths": "engineering, automation"
+    }
+  },
+  "sourceSignals": {
+    "normalizedSignals": [
+      {
+        "id": "norm_1",
+        "rawSignalId": "raw_fixture_1",
+        "taskId": "fixture_small-team-agent-direction",
+        "source": "reddit",
+        "sourceUrl": "https://reddit.example/post-1",
+        "narrativeText": "Small teams keep losing time coordinating multiple AI agent workflows.",
+        "painPoint": "The biggest pain is choosing what workflow product to build next.",
+        "engagementScore": 148,
+        "collectedAt": "2026-03-26T12:00:00.000Z"
+      },
+      {
+        "id": "norm_2",
+        "rawSignalId": "raw_fixture_2",
+        "taskId": "fixture_small-team-agent-direction",
+        "source": "x",
+        "sourceUrl": "https://x.example/post-1",
+        "narrativeText": "Founders don't need more dashboards. They need a ranked list with reasons.",
+        "painPoint": "More signal doesn't help if we still can't decide between A and B.",
+        "engagementScore": 295,
+        "collectedAt": "2026-03-26T12:00:00.000Z"
+      },
+      {
+        "id": "norm_3",
+        "rawSignalId": "raw_fixture_3",
+        "taskId": "fixture_small-team-agent-direction",
+        "source": "reddit",
+        "sourceUrl": "https://reddit.example/post-2",
+        "narrativeText": "Bootstrapped teams need to pick a niche fast when runway is short.",
+        "painPoint": "Choosing the wrong direction wastes a month we don't have.",
+        "engagementScore": 121,
+        "collectedAt": "2026-03-26T12:00:00.000Z"
+      }
+    ]
+  },
+  "expected": {
+    "rankingStatus": "rankable_with_limits",
+    "top3CountMax": 3,
+    "mustIncludeSections": [
+      "executive_summary",
+      "comparison_summary",
+      "evidence_snapshots",
+      "open_risks",
+      "next_actions"
+    ]
+  }
+}
